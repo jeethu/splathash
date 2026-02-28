@@ -19,7 +19,7 @@ postinstall = ["mise lock"]
 
 [tasks.test]
 description = "Run all implementation tests"
-depends = ["test:go", "test:ts", "test:py"]
+depends = ["test:go", "test:ts", "test:py", "test:swift"]
 
 [tasks."test:go"]
 description = "Run Go tests"
@@ -35,6 +35,11 @@ dir = "src/ts"
 description = "Run Python tests"
 run = ["pip install -q Pillow pytest", "python -m pytest test_splathash.py -v"]
 dir = "src/py"
+
+[tasks."test:swift"]
+description = "Run Swift tests"
+run = "swift test"
+dir = "src/swift"
 
 [tasks.bench]
 description = "Run Go benchmarks"
@@ -63,3 +68,8 @@ dir = "src/ts"
 description = "Run Python example"
 run = ["pip install -q Pillow", "python example.py"]
 dir = "src/py"
+
+[tasks."example:swift"]
+description = "Run Swift example"
+run = "swift run SplatHashExample"
+dir = "src/swift"

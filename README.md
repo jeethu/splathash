@@ -7,7 +7,7 @@
 
 </div>
 
-**SplatHash** encodes any image into exactly 16 bytes (a 22-char base64url string) and decodes it back to a 32×32 blurry preview in 0.067 ms. Go, TypeScript, and Python all produce bit-for-bit identical hashes.
+**SplatHash** encodes any image into exactly 16 bytes (a 22-char base64url string) and decodes it back to a 32×32 blurry preview in 0.067 ms. Go, TypeScript, Python, and Swift all produce bit-for-bit identical hashes.
 
 ![Visual comparison of SplatHash, ThumbHash, and BlurHash reconstructions](./docs/comparison.png)
 
@@ -20,6 +20,7 @@ _Columns: original · SplatHash 32×32 · ThumbHash · BlurHash. Regenerate: `mi
 | Go              | `go get github.com/junevm/splathash/src/go` | [src/go/README.md](./src/go/README.md) |
 | TypeScript / JS | `npm install splathash-ts`                  | [src/ts/README.md](./src/ts/README.md) |
 | Python          | `pip install splathash-py`                  | [src/py/README.md](./src/py/README.md) |
+| Swift           | Swift Package Manager                       | [src/swift/README.md](./src/swift/README.md) |
 
 Go is the reference implementation. All others are verified bit-for-bit against it.
 
@@ -72,7 +73,7 @@ Background color + six Gaussian blobs placed by matching pursuit, color-optimize
 
 ```bash
 mise install     # install Go and Node at pinned versions
-mise run test    # run all tests (Go + TypeScript + Python)
+mise run test    # run all tests (Go + TypeScript + Python + Swift)
 mise run bench   # Go benchmarks
 mise run compare # regenerate docs/comparison.png
 ```
