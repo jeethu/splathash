@@ -7,6 +7,7 @@ SplatHash is polyglot by design. One algorithm, multiple implementations, zero d
 - **Go (`go/`)** — Reference implementation. Algorithm changes start here. When in doubt about correct behavior, the Go output wins.
 - **TypeScript (`ts/`)** — Port. Isomorphic: same code runs in Node.js and browsers. Must produce bit-identical output to Go.
 - **Python (`py/`)** — Port. Requires Pillow for image loading. Must produce bit-identical output to Go.
+- **Swift (`swift/`)** — Port. Swift 6.2+, Swift Package Manager. Must produce bit-identical output to Go.
 
 ## Adding a New Language
 
@@ -36,9 +37,12 @@ cd ts && npm run example
 
 # Compare with Python
 cd py && python example.py
+
+# Compare with Swift
+cd swift && swift run SplatHashExample
 ```
 
-All three should print the same hex hashes for each filename.
+All four should print the same hex hashes for each filename.
 
 Run `mise run test` to execute all test suites at once.
 
@@ -51,7 +55,8 @@ When changing the algorithm:
 1. Update `go/splathash.go` first (reference).
 2. Port the same change to `ts/src/splathash.ts`.
 3. Port the same change to `py/splathash.py`.
-4. Update `ALGORITHM.md` to describe the new behavior.
+4. Port the same change to `swift/`.
+5. Update `ALGORITHM.md` to describe the new behavior.
 5. Verify all tests pass: `mise run test`.
 
 ## Pull Requests
